@@ -271,6 +271,7 @@ with tab3:
                 else:
                     food_descs_prices_max_qtys_is_valid = False
             else:
+                food_descs_prices_max_qtys_df = pd.DataFrame()
                 food_descs_prices_max_qtys_exists = False
                 food_descs_prices_max_qtys_is_valid = False
                 
