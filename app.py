@@ -161,7 +161,7 @@ def input_demographics(demographic_counts):
 
     return demographic_df, valid_demographics
 
-st.title("Nutrition Made Affordable")
+st.title("Affordable Nutrition")
 st.markdown("<i>Using operations research to minimize cost while achieving nutritional requirements</i>", unsafe_allow_html = True)
 
 with st.sidebar:
@@ -172,7 +172,7 @@ tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(["Welcome", "Demographics", "Prices
 with tab1:
     st.header("What is This?")
     st.write("""
-<b>Nutrition Made Affordable</b> is a web application that allows you to find a combination of food with the lowest cost,
+<b>Affordable Nutrition</b> is a web application that allows you to find a combination of food with the lowest cost,
 based on your personal food preferences and the food prices in your local supermarket or wet market. 
 Nutrition data of more than 6000 food items were retrieved from [EatThisMuch](https://www.eatthismuch.com/food/browse?type=food),
 and nutrition requirements were collected from the [Office of Dietary Supplements](https://ods.od.nih.gov/) of the National Institutes of Health.
