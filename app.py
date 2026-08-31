@@ -251,16 +251,16 @@ with tab3:
 
     else:
         if use_da_data:
-            food_descs_prices_max_qtys = da_food_prices
+            food_descs_prices_max_qtys_df = da_food_prices
             food_descs_prices_max_qtys_exists = True
             food_descs_prices_max_qtys_is_valid = True
         else:
             with st.sidebar:
                 food_descs_prices_max_qtys_csv = st.file_uploader("Upload the prices/maximum quantities CSV file", type = "csv")
             if food_descs_prices_max_qtys_csv is not None:
-                food_descs_prices_max_qtys = pd.read_csv(food_descs_prices_max_qtys_csv)
+                food_descs_prices_max_qtys_df = pd.read_csv(food_descs_prices_max_qtys_csv)
                 food_descs_prices_max_qtys_exists = True
-                if "Food" in food_descs_prices_max_qtys.columns and "Price" in food_descs_prices_max_qtys.columns and "Maximum Quantity" in food_descs_prices_max_qtys.columns:
+                if "Food" in food_descs_prices_max_qtys_df.columns and "Price" in food_descs_prices_max_qtys_df.columns and "Maximum Quantity" in food_descs_prices_max_qtys_df.columns:
                     food_descs_prices_max_qtys_is_valid = True
                 else:
                     food_descs_prices_max_qtys_is_valid = False
@@ -272,7 +272,7 @@ with tab3:
 
             valid_food_descs = []
             invalid_food_descs = []
-            for food_desc in food_descs_prices_max_qtys["Food"]:
+            for food_desc in food_descs_prices_max_qtys_df["Food"]:
                 if food_desc in available_foods_descs:
                     valid_food_descs.append(food_desc)
                 else:
@@ -288,8 +288,8 @@ with tab3:
                 st.warning(warning)
 
             selected_food_descs = st.multiselect("Select Food Here:", available_foods_descs, default = valid_food_descs)
-            food_descs_price_dict = dict(zip(food_descs_prices_max_qtys["Food"], food_descs_prices_max_qtys["Price"]))
-            food_descs_max_qty_dict = dict(zip(food_descs_prices_max_qtys["Food"], food_descs_prices_max_qtys["Maximum Quantity"]))
+            food_descs_price_dict = dict(zip(food_descs_prices_max_qtys_df["Food"], food_descs_prices_max_qtys_df["Price"]))
+            food_descs_max_qty_dict = dict(zip(food_descs_prices_max_qtys_df["Food"], food_descs_prices_max_qtys_df["Maximum Quantity"]))
             selected_food_descs_prices_max_qtys = [
                 (food_desc, float(food_descs_price_dict.get(food_desc, 0)), float(food_descs_max_qty_dict.get(food_desc, 0)))
                 for food_desc in selected_food_descs
@@ -305,12 +305,14 @@ with tab3:
 
 with tab4:
 
-    # Show user all inputs to confirm
-    if (
-        (user_type == "Returning User" and demographics_csv is not None and food_descs_prices_max_qtys_csv is not None)
+    all_inputs_complete = (
+        (user_type == "Returning User" and demographic_df is not None and food_descs_prices_max_qtys_df is not None)
         or
         (user_type == "New User" and len(selected_food_descs) > 0)
-    ):
+    )
+
+    # Show user all inputs to confirm
+    if all_inputs_complete:
         
         if valid_demographics and valid_prices_max_qtys:
 
@@ -374,11 +376,7 @@ with tab4:
         st.info("Please upload/input demographics and prices first.")
 
 with tab5:
-    if (
-        (user_type == "Returning User" and demographics_csv is not None and food_descs_prices_max_qtys_csv is not None)
-        or
-        (user_type == "New User" and len(selected_food_descs) > 0)
-    ):
+    if all_inputs_complete:
         
         if valid_demographics and valid_prices_max_qtys:  
 
