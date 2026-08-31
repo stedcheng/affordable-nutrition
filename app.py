@@ -227,8 +227,12 @@ with tab2:
                 demographic_counts = dict(zip(demographics["Demographic"], demographics["Count"]))
                 demographic_df, valid_demographics = input_demographics(demographic_counts)
             else:
+                demographic_df = pd.DataFrame()
+                valid_demographics = False
                 st.warning("Please check the content of your demographics CSV file.")
         else:
+            demographic_df = pd.DataFrame()
+            valid_demographics = False
             st.warning("Please upload the demographics CSV file, or click 'New User' to input demographics.")
 
 with tab3:
@@ -247,6 +251,8 @@ with tab3:
             food_descs_prices_max_qtys_df, valid_prices_max_qtys = input_prices_max_qtys(selected_food_descs_prices_max_qtys)
             food_descs_prices_max_qtys_is_valid = True
         else:
+            food_descs_prices_max_qtys_df = pd.DataFrame()
+            valid_prices_max_qtys = False
             st.info("Please input the foods you want to consume using the dropdown above.")
 
     else:
